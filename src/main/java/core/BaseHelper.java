@@ -65,4 +65,13 @@ public class BaseHelper {
         System.out.println("Screenshot saved to: [" + screenshot.toAbsolutePath() + "]");
         return screenshot.toAbsolutePath().toString();
     }
+
+    public void pause(int seconds) {
+        try {
+            Thread.sleep(seconds * 1000L);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Pause was interrupted", e);
+        }
+    }
 }

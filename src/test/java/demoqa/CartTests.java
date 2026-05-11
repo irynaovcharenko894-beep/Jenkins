@@ -17,6 +17,7 @@ public class CartTests extends TestBase {
     @Test
     public void addItemToCartPositiveTest() {
         app.getUserHelper().click(By.xpath("(//input[@value='Add to cart'])[2]"));
+        app.getUserHelper().pause(5);
         app.getUserHelper().click(By.xpath("(//span[@class='cart-label'])[1]"));
         Assert.assertTrue(app.getUserHelper().elementIsPresent(By.linkText("14.1-inch Laptop")), "Товар не найден в корзине!");
     }
